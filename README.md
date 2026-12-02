@@ -46,6 +46,27 @@ NPatch 修补方式与原项目相同，但只能修补豆包输入法。
 
 见 [BUILD.md](BUILD.md)。
 
+## GitHub Actions 发布
+
+工作流位于 `.github/workflows/release.yml`。推送形如 `v1.0.0` 的标签时，会自动构建、验证签名并上传 APK 到对应的 GitHub Release；也可以在 Actions 页面手动运行并输入标签。
+
+发布前需要在仓库的 **Settings → Secrets and variables → Actions** 中配置：
+
+| Secret | 内容 |
+|---|---|
+| `ANDROID_KEYSTORE_BASE64` | 发布 keystore/JKS 文件的 Base64 内容 |
+| `ANDROID_KEYSTORE_PASSWORD` | keystore 密码 |
+| `ANDROID_KEY_ALIAS` | 签名密钥别名 |
+| `ANDROID_KEY_PASSWORD` | 签名密钥密码 |
+
+生成 Base64 内容：
+
+```sh
+base64 < release.jks | tr -d '\n'
+```
+
+签名密钥必须长期保持一致，否则 Android 会拒绝覆盖安装新版本。
+
 ## 许可证
 
 Apache License 2.0。第三方代码说明见 [NOTICE](NOTICE)。
