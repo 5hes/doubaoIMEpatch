@@ -48,7 +48,15 @@ NPatch 修补方式与原项目相同，但只能修补豆包输入法。
 
 ## GitHub Actions 发布
 
-工作流位于 `.github/workflows/release.yml`。推送形如 `v1.0.0` 的标签时，会自动构建、验证签名并上传 APK 到对应的 GitHub Release；也可以在 Actions 页面手动运行并输入标签。
+工作流位于 `.github/workflows/release.yml`。推送形如 `v1.0.0` 的标签时，会自动构建、签名并上传 APK 到对应的 GitHub Release；也可以在 Actions 页面手动运行并输入标签。
+
+构建流程使用现成 Action：
+
+- `actions/setup-java` 安装 JDK
+- `android-actions/setup-android` 安装 Android SDK 和 Build Tools
+- `r0adkll/sign-android-release` 处理发布签名
+- `actions/upload-artifact` 保存工作流产物
+- `softprops/action-gh-release` 创建或更新 Release
 
 发布前需要在仓库的 **Settings → Secrets and variables → Actions** 中配置：
 

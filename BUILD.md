@@ -31,6 +31,14 @@ export KEY_PASS=...
 
 未设置签名变量时，脚本会在 `~/.android/doubaoime-debug.keystore` 生成本地调试签名。构建前会清空本目录下的 `build/`。
 
+只生成供签名 Action 使用的未签名 APK：
+
+```sh
+SKIP_SIGNING=1 ./build.sh
+```
+
+输出：`build/unsigned/doubaoime-unsigned.apk`
+
 ## 目录
 
 | 路径 | 内容 |

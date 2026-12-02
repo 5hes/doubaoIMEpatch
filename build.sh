@@ -8,6 +8,7 @@
 # 签名：
 #   KEYSTORE / KEYSTORE_PASS / KEY_ALIAS / KEY_PASS   正式发布用你自己的签名
 #   不设时用 ~/.android/doubaoime-debug.keystore（第一次构建时自动生成，不放在项目里）
+#   SKIP_SIGNING=1                    只生成未签名对齐 APK，供 CI 签名 Action 使用
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -44,6 +45,13 @@ javac -nowarn -source 17 -target 17 -cp "$JAR:build/stubs:build/lib" -d build/cl
 (cd build/dex && zip -q -j ../unsigned.apk classes.dex)
 (cd resources && zip -q -r ../build/unsigned.apk META-INF)
 "$BT/zipalign" -f -p 4 build/unsigned.apk build/aligned.apk
+
+if [ "${SKIP_SIGNING:-0}" = "1" ]; then
+  mkdir -p build/unsigned
+  cp build/aligned.apk build/unsigned/doubaoime-unsigned.apk
+  echo "built unsigned: build/unsigned/doubaoime-unsigned.apk"
+  exit 0
+fi
 
 if [ -z "${KEYSTORE:-}" ]; then
   KEYSTORE="$HOME/.android/doubaoime-debug.keystore"; KEYSTORE_PASS=android; KEY_ALIAS=debug; KEY_PASS=android
