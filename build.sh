@@ -49,7 +49,7 @@ javac -nowarn -source 17 -target 17 -cp "$JAR:build/stubs:build/lib" -d build/cl
 if [ "${SKIP_SIGNING:-0}" = "1" ]; then
   mkdir -p build/unsigned
   cp build/aligned.apk build/unsigned/doubaoime-unsigned.apk
-  echo "built unsigned: build/unsigned/doubaoime-unsigned.apk"
+  echo "built unsigned CI intermediate: build/unsigned/doubaoime-unsigned.apk"
   exit 0
 fi
 

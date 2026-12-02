@@ -282,16 +282,16 @@ public class Main extends XposedModule {
                     if (ls instanceof Float) pt.setLetterSpacing((Float) ls);
                 }
         };
-        int n = 0;
+        int textHooks = 0;
         for (String cls : new String[]{"android.graphics.Canvas", "android.graphics.BaseRecordingCanvas"}) {
             try {
                 Class<?> c = Class.forName(cls);
-                n += hookAll(c, "drawText", text) + hookAll(c, "drawTextRun", text);
+                textHooks += hookAll(c, "drawText", text) + hookAll(c, "drawTextRun", text);
             } catch (Throwable t) {
                 log("hook text " + cls + " failed: " + t);
             }
         }
-        log("hooked " + n + " text ops");
+        log("hooked " + textHooks + " text ops");
 
         // 纯色 Drawable 可能绕过画布层的拦截，在 ColorDrawable.draw 再拦一次豆包的面板背景。
         hookAll(ColorDrawable.class, "draw", new Hook() {
@@ -492,9 +492,9 @@ public class Main extends XposedModule {
         for (String cls : new String[]{"android.graphics.BaseRecordingCanvas", "android.graphics.Canvas"}) {
             try {
                 Class<?> c = Class.forName(cls);
-                int n = 0;
-                for (String op : ops) n += hookAll(c, op, skip);
-                log("hooked " + n + " draw ops on " + cls);
+                int drawHooks = 0;
+                for (String op : ops) drawHooks += hookAll(c, op, skip);
+                log("hooked " + drawHooks + " draw ops on " + cls);
             } catch (Throwable t) {
                 log("hook " + cls + " failed: " + t);
             }

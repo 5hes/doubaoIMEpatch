@@ -54,7 +54,7 @@ jobs:
             exit 1
           fi
 
-      - name: Build unsigned APK
+      - name: Build unsigned CI intermediate
         run: SKIP_SIGNING=1 ./build.sh
 
       - name: Sign APK
