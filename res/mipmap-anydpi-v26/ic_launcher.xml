@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 透明背景、前景图案，由 HyperOS 桌面提供底板。 -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@drawable/ic_launcher_clear"/>
+    <foreground android:drawable="@drawable/ic_launcher_art"/>
+    <monochrome android:drawable="@drawable/ic_launcher_mono"/>
+</adaptive-icon>

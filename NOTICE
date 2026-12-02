@@ -1,0 +1,22 @@
+豆包液态输入 HyperOS
+Copyright 2026 熠寻（酷安@熠寻）
+
+本项目基于 MOS 液态输入 v1.0.1 精简，沿用 Apache License 2.0。
+
+包含以下第三方代码：
+
+- libxposed/service，commit 0cfe0a4c，Apache License 2.0
+- libxposed/api，commit 79b75b49，Apache License 2.0（仅编译期使用）
+
+详见 lib/NOTICE.md 和 LICENSE。
+
+本项目与小米、腾讯、字节跳动均无关联。小米、Xiaomi、HyperOS 是小米集团的商标；
+微信输入法、豆包输入法分别是其所有者的产品。
+
+模块中的小米标识是用代码重新绘制的单色图形，仅用于替换豆包键盘左上角图标，
+不代表小米对本项目的认可。
+
+HyperOS 玻璃参数在运行时从系统自带的 `/system_ext/framework/miuix.jar` 读取，
+项目不包含该文件或其代码。
+
+项目不包含字体。可选的 WE 字体在用户手机上从已安装的微信输入法读取。
